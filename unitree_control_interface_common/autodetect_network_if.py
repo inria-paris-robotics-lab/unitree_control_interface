@@ -24,7 +24,6 @@ class UnitreeNetworkInfo:
     def getRobotInterfaceNameIp(self):
         # Return a list of network interface information
         nameindex_array = socket.if_nameindex()
-
         for index, ifname in nameindex_array:
             ipaddr = self.getIPInfo(ifname)
             if ipaddr is not None:
@@ -54,8 +53,8 @@ def main(args=None):
     print("\nPinging devices:")
     robot_up = robot_net.ping(robot_net.ROBOT_HOST)
     jetson_up = robot_net.ping(robot_net.JETSON_HOST)
-    print(f"Robot  is {'  ' if robot_up else 'NOT'} reachable ({robot_net.ROBOT_SUBNET + robot_net.ROBOT_HOST})")
-    print(f"Jetson is {'  ' if jetson_up else 'NOT'} reachable ({robot_net.ROBOT_SUBNET + robot_net.ROBOT_HOST})")
+    print(f"Robot  is {'' if robot_up else 'NOT'} reachable ({robot_net.ROBOT_SUBNET + robot_net.ROBOT_HOST})")
+    print(f"Jetson is {'' if jetson_up else 'NOT'} reachable ({robot_net.ROBOT_SUBNET + robot_net.JETSON_HOST})")
 
 
 if __name__ == "__main__":
